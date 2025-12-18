@@ -1,0 +1,7 @@
+{
+  "name": "IonicExamen",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
