@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Factura</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form #formFactura="ngForm" (ngSubmit)="calcularTotal(formFactura)">
+
+    <ion-list>
+
+      <ion-item>
+        <ion-label position="floating">Nombre de la mercadería</ion-label>
+        <ion-input
+          type="text"
+          name="mercaderia"
+          [(ngModel)]="factura.nombre_mercaderia"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Cantidad</ion-label>
+        <ion-input
+          type="number"
+          name="cantidad"
+          [(ngModel)]="factura.cantidad"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Precio</ion-label>
+        <ion-input
+          type="number"
+          name="precio"
+          [(ngModel)]="factura.precio"
+          required>
+        </ion-input>
+      </ion-item>
+
+    </ion-list>
+
+    <ion-button
+      type="submit"
+      expand="block"
+      color="success"
+      [disabled]="formFactura.invalid">
+      Calcular Total
+    </ion-button>
+
+  </form>
+
+  <ion-card *ngIf="total !== null">
+    <ion-card-header>
+      <ion-card-title>Total a pagar</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      $ {{ total }}
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
